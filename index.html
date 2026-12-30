@@ -191,7 +191,7 @@
   .btn-primary { background: var(--primary); color: #fff; }
   .btn-mic { background: #b91c1c; color: #fff; font-size: 1.0rem; padding: 14px; }
   .btn-mic.listening { background: #16a34a; animation: pulse 1.1s infinite; }
-  .btn-secondary { background: var(--border); color: var(--text); }
+  .btn-secondary { background: #fff }
   .btn-accent { background: var(--accent); color: #fff; }
   @keyframes pulse {
     0% { box-shadow: 0 0 0 0 rgba(22,163,74,0.6); }
@@ -258,7 +258,7 @@
   <div class="card">
     <div class="lesson-row">
       <select id="lesson-select"></select>
-      <button class="btn btn-secondary" id="test-100-btn" style="padding:10px 12px;font-size:1.0rem;">🎆 Test 100đ</button>
+      <button class="btn btn-secondary" id="test-100-btn" style="padding:10px 12px;font-size:1.0rem;"></button>
     </div>
 
     <div class="step-tabs">
@@ -315,20 +315,10 @@
       <li><strong>Bước 2 – Dịch nhanh (VI → EN 5s):</strong> Nghe câu tiếng Việt, dịch và đọc tiếng Anh trong <strong>5 giây</strong>.</li>
       <li><strong>Bước 3 – Máy hỏi, Bạn đáp:</strong> Nghe câu hỏi của máy và đọc câu trả lời tương ứng.</li>
       <li><strong>Bước 4 – Bạn hỏi, Máy đáp:</strong> Đọc câu hỏi tiếng Anh, đúng thì máy tự trả lời.</li>
-      <li><strong>Âm thanh &amp; Điểm thưởng:</strong> Đúng có <strong>tiếng chuông</strong>, sai/hết giờ có <strong>âm "è"</strong>. Đúng đủ 6 câu được <strong>+10 điểm</strong>. Đạt mốc <strong>100 điểm</strong> có <strong>pháo hoa + nhạc vui + chúc mừng</strong>.</li>
+      <li><strong>Âm thanh &amp; Điểm thưởng:</strong> Đúng có <strong>tiếng chuông</strong>, sai/hết giờ có <strong>âm "è"</strong>. Đúng đủ 6 câu được <strong>+10 điểm</strong>. Đạt mốc <strong>100 điểm</strong> có <strong>pháo hoa + nhạc vui </strong>.</li>
       <li><strong>Dịch nghĩa:</strong> Bấm nút <em>🇻🇳 Dịch nghĩa</em> bất cứ lúc nào để xem tiếng Việt.</li>
     </ul>
     <button class="btn btn-primary" id="close-guide-btn" style="width:100%;">Đã hiểu, đóng lại</button>
-  </div>
-</div>
-
-<!-- 100-POINT CELEBRATION MODAL -->
-<div id="win-modal" class="modal-bg hidden">
-  <div class="modal-card">
-    <div style="font-size:1.0rem;">🎉🎆🏆</div>
-    <h2 style="margin:6px 0;color:#b91c1c;">CHÚC MỪNG BẠN!</h2>
-    <p id="win-msg" style="font-size:1.0rem;font-weight:700;margin:8px 0 16px;">Bạn đã xuất sắc đạt mốc 100 điểm!</p>
-    <button class="btn btn-primary" id="close-win-btn" style="width:100%;">Tiếp tục luyện tập</button>
   </div>
 </div>
 
@@ -402,7 +392,7 @@ function launchFireworks() {
   const parts = [];
   const colors = ["#ff1744", "#00e5ff", "#ffea00", "#00e676", "#ff9100", "#d500f9", "#ffffff"];
   const startTime = performance.now();
-  const duration = 1000;
+  const duration = 1500;
 
   function spawnBurst() {
     const cx = canvas.width * (0.12 + Math.random() * 0.76);
@@ -416,7 +406,7 @@ function launchFireworks() {
         x: cx, y: cy,
         vx: Math.cos(a) * sp,
         vy: Math.sin(a) * sp,
-        r: Math.random() * 5.5 + 3.2,
+        r: Math.random() * 3.4 + 2.0,
         c,
         life: 1.0,
         decay: 0.011 + Math.random() * 0.008,
@@ -430,9 +420,8 @@ function launchFireworks() {
 
   function tick(now) {
     const elapsed = now - startTime;
-    ctx.fillStyle = "rgba(0, 0, 0, 0.18)";
-    ctx.globalCompositeOperation = "destination-out";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.globalCompositeOperation = "lighter";
 
     if (elapsed < duration - 400 && now - lastBurst > 420) {
@@ -446,7 +435,7 @@ function launchFireworks() {
       if (p.life > 0) {
         alive = true;
         p.trail.push({ x: p.x, y: p.y });
-        if (p.trail.length > 6) p.trail.shift();
+        if (p.trail.length > 5) p.trail.shift();
         p.x += p.vx;
         p.y += p.vy;
         p.vx *= 0.985;
@@ -459,13 +448,13 @@ function launchFireworks() {
           ctx.moveTo(p.trail[0].x, p.trail[0].y);
           for (let t = 1; t < p.trail.length; t++) ctx.lineTo(p.trail[t].x, p.trail[t].y);
           ctx.strokeStyle = p.c;
-          ctx.globalAlpha = alpha * 0.55;
-          ctx.lineWidth = p.r * 0.7;
+          ctx.globalAlpha = alpha * 0.5;
+          ctx.lineWidth = p.r * 0.65;
           ctx.stroke();
         }
 
         ctx.globalAlpha = alpha;
-        ctx.shadowBlur = 14;
+        ctx.shadowBlur = 10;
         ctx.shadowColor = p.c;
         ctx.fillStyle = p.c;
         ctx.beginPath();
